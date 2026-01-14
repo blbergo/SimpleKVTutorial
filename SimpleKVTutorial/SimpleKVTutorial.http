@@ -1,0 +1,6 @@
+@SimpleKVTutorial_HostAddress = http://localhost:5010
+
+GET {{SimpleKVTutorial_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

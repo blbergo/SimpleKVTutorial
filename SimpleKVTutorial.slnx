@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SimpleKVLibrary/SimpleKVLibrary.csproj" />
+  <Project Path="SimpleKVTutorial/SimpleKVTutorial.csproj" />
+</Solution>
