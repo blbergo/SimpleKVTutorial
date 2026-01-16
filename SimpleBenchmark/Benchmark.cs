@@ -18,14 +18,14 @@ namespace SimpleKVBenchmark
             _baseUrl = _config.GetValue<string>("BaseUrl") ?? "http://localhost:5010";
         }
 
-        public async Task BenchmarkGetAsync()
+        public async Task BenchmarkGetAsync(string key = "hello")
         {
-            var response = await _httpClient.GetAsync($"{_baseUrl}/get?key=hello");
+            var response = await _httpClient.GetAsync($"{_baseUrl}/get?key={key}");
         }
 
-        public async Task BenchmarchSetAsync()
+        public async Task BenchmarchSetAsync(string key = "hello", string value = "world")
         {
-            var content = new StringContent("{\"key\":\"hello\",\"value\":\"world\"}", Encoding.UTF8, "application/json");
+            var content = new StringContent($"{{\"key\":{key},\"value\":{value}}}", Encoding.UTF8, "application/json");
             var response = await _httpClient.PostAsync($"{_baseUrl}/set", content);
         }
     }

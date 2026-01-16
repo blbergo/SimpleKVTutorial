@@ -15,8 +15,8 @@ namespace SimpleKVTutorial.Controllers
         [HttpPost("set")]
         public IActionResult Set([FromBody] SetRequest request)
         {
-            var result = _store.Set(request.Key, request.Value);
-            return Ok(result);
+            _store.Set(request.Key, request.Value);
+            return Ok();
         }
 
    

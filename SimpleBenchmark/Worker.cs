@@ -20,43 +20,24 @@ namespace SimpleBenchmark
             _logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
             await Task.Delay(5000, stoppingToken);
 
-            await BenchmarkParallelGetAsync(1_000_000);
-            await BenchmarkSerialSetAsync(1000);
+            await BenchmarkConcurrentGetAsync(1_000_000);
             await BenchmarkParallelSetAsync(1_000_000);
         }
 
-        private async Task BenchmarkSerialGetAsync(int iterationCount)
+        private async Task BenchmarkConcurrentGetAsync(int iterationCount)
         {
-            _logger.LogInformation("Starting Serial Benchmark...");
-
-            _stopwatch.Restart(); // Start OUTSIDE the loop
-
-            for (int i = 0; i < iterationCount; i++)
-            {
-                await _benchmark.BenchmarkGetAsync();
-            }
-
-            _stopwatch.Stop(); 
-
-            LogResults("Serial", iterationCount, _stopwatch.ElapsedMilliseconds);
-        }
-
-        private async Task BenchmarkParallelGetAsync(int iterationCount)
-        {
-            _logger.LogInformation("Starting Parallel Benchmark...");
+            _logger.LogInformation("Starting Concurrent GET Benchmark...");
 
             var taskCollection = new List<Task>(iterationCount);
 
-            _stopwatch.Restart();
+            _stopwatch.Restart(); // Start timer FIRST
 
-           
             for (int i = 0; i < iterationCount; i++)
             {
-                taskCollection.Add(_benchmark.BenchmarkGetAsync());
+                taskCollection.Add(Task.Run(() => _benchmark.BenchmarkGetAsync($"hello-{i}")));
             }
 
             await Task.WhenAll(taskCollection);
-
             _stopwatch.Stop();
 
             LogResults("Parallel", iterationCount, _stopwatch.ElapsedMilliseconds);
@@ -76,18 +57,6 @@ namespace SimpleBenchmark
             _logger.LogInformation("{throughput:F0} ops/sec throughput", throughput);
         }
 
-        private async Task BenchmarkSerialSetAsync(int iterationCount)
-        {
-            _logger.LogInformation("Starting Serial Set Benchmark...");
-            _stopwatch.Restart(); // Start OUTSIDE the loop
-            for (int i = 0; i < iterationCount; i++)
-            {
-                await _benchmark.BenchmarchSetAsync();
-            }
-            _stopwatch.Stop();
-            LogResults("Serial Set", iterationCount, _stopwatch.ElapsedMilliseconds);
-        }
-
         private async Task BenchmarkParallelSetAsync(int iterationCount)
         {
             _logger.LogInformation("Starting Parallel Set Benchmark...");
@@ -95,7 +64,7 @@ namespace SimpleBenchmark
             _stopwatch.Restart();
             for (int i = 0; i < iterationCount; i++)
             {
-                taskCollection.Add(_benchmark.BenchmarchSetAsync());
+                taskCollection.Add(_benchmark.BenchmarchSetAsync("hello",$"world-{i}"));
             }
             await Task.WhenAll(taskCollection);
             _stopwatch.Stop();
