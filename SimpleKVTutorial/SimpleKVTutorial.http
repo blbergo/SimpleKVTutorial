@@ -1,6 +1,17 @@
 @SimpleKVTutorial_HostAddress = http://localhost:5010
 
-GET {{SimpleKVTutorial_HostAddress}}/weatherforecast/
-Accept: application/json
+### SET Request (POST)
+POST {{SimpleKVTutorial_HostAddress}}/api/set
+Content-Type: application/json
+
+{
+  "key": "hello",
+  "value": "world"
+}
 
 ###
+
+### GET Request
+# Notice we moved the key into the URL line
+GET {{SimpleKVTutorial_HostAddress}}/api/get?key=hello
+Accept: application/json
